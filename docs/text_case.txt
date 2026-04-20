@@ -1,0 +1,41 @@
+car-sales-website/
+│
+├── index.html                # Trang chủ
+├── login.html                # Đăng nhập
+├── register.html             # Đăng ký
+├── forgot-password.html      # Quên mật khẩu
+├── profile.html              # Thông tin cá nhân
+│
+├── cars.html                 # Danh sách xe + tìm kiếm + lọc
+├── car-detail.html           # Chi tiết xe
+├── compare.html              # So sánh xe
+│
+├── checkout.html             # Đặt mua xe
+├── order-success.html        # Xác nhận đơn hàng
+├── orders.html               # Lịch sử đơn hàng
+│
+├── contact.html              # Liên hệ / hỗ trợ
+├── news.html                 # Tin tức / khuyến mãi
+│
+├── assets/
+│   ├── css/
+│   │   ├── main.css          # CSS chung
+│   │   ├── auth.css          # Login / Register
+│   │   ├── cars.css          # Danh sách & chi tiết xe
+│   │   ├── orders.css        # Đơn hàng
+│   │   └── admin.css         # (sau này)
+│   │
+│   ├── js/
+│   │   ├── auth.js           # Đăng nhập / đăng ký
+│   │   ├── profile.js        # Cập nhật thông tin
+│   │   ├── cars.js           # Tìm kiếm, lọc xe
+│   │   ├── compare.js        # So sánh xe
+│   │   ├── checkout.js       # Đặt mua + thanh toán
+│   │   ├── orders.js         # Theo dõi & hủy đơn
+│   │   └── main.js           # JS chung
+│   │
+│   └── images/
+│       ├── cars/
+│       └── banners/
+│
+└── admin/                    # Khu vực ADMIN

@@ -1,0 +1,19 @@
+# PHP Dependencies
+/vendor/
+
+# Database Configuration
+config/db_config.php
+
+# Directory for backups and AI logs
+/backups/
+/brain/
+
+# Uploaded images (optional: you might want to keep some placeholder images, but usually uploads are ignored)
+/assets/images/uploads/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

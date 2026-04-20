@@ -1,0 +1,191 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: url("img/bugati.webp") no-repeat center center/cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 60px;
+    background: rgba(15, 23, 42, 0.5);;
+}
+
+.header nav a {
+    margin: 0 12px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.btn-login {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.logo-img {
+    width: 80px;
+    margin-right: 700px;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+    animation: floatLogo 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+    transition: 0.25s ease;
+}
+/* MAIN */
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* LOGIN BOX (Glass effect) */
+.login-box {
+    width: 420px;
+    padding: 40px;
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.sub-text {
+    text-align: center;
+    font-size: 13px;
+    color: #ddd;
+    margin-bottom: 24px;
+}
+
+/* FORM */
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form label {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forgot {
+    font-size: 12px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    background: rgba(255,255,255,0.15);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+}
+
+/* REMEMBER */
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.remember input {
+    accent-color: #2563eb;
+}
+
+/* BUTTON */
+.btn-submit {
+    width: 100%;
+    background: #2563eb;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+/* DIVIDER */
+.divider {
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 14px;
+    position: relative;
+}
+
+.divider span {
+    background: rgba(0,0,0,0.4);
+    padding: 0 10px;
+}
+
+/* SOCIAL */
+.social {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.social button {
+    flex: 1;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #aaa;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* REGISTER */
+.register {
+    text-align: center;
+    font-size: 12px;
+}
+
+.register a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 60px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.footer-links a {
+    margin-left: 20px;
+    color: #ccc;
+    text-decoration: none;
+}

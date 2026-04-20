@@ -1,0 +1,210 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #fff;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    justify-content: space-between; /* Lệnh này tự động đẩy Logo sát trái và Nút sát phải */
+    align-items: center;
+    padding: 16px 60px;
+    background: rgba(15, 23, 42, 0.5);;
+}
+
+.logo-img {
+    width: 80px;
+    margin-right: 700px;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+    animation: floatLogo 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+    transition: 0.25s ease;
+}
+
+/* KHAI BÁO HIỆU ỨNG CHO LOGO CỦA BẠN */
+@keyframes floatLogo {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); } /* Logo nhấp nhô lên xuống */
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6)); }
+    to { filter: drop-shadow(0 0 16px rgba(255, 215, 0, 1)); } /* Logo chớp sáng */
+}
+
+.header nav a {
+    margin: 0 12px;
+    color: #ccc;
+    text-decoration: none;
+}
+
+.btn-login {
+    background: #1d4ed8;
+    color: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* ===== MAIN ===== */
+.container {
+    display: flex;
+    height: calc(100vh - 80px);
+}
+
+/* ===== BANNER ===== */
+.banner {
+    width: 60%;
+    position: relative;
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+}
+
+.banner-text {
+    position: absolute;
+    bottom: 80px;
+    left: 60px;
+    max-width: 420px;
+}
+
+.banner-text h1 {
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.banner-text span {
+    color: #2563eb;
+}
+
+.banner-text p {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #ddd;
+}
+
+/* ===== FORM ===== */
+.form-box {
+    width: 40%;
+    background: #111827;
+    padding: 40px;
+}
+
+.form-box h2 {
+    margin-bottom: 10px;
+}
+
+.sub-text {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; 
+    text-align: left;
+}
+
+form label {
+    font-size: 13px;
+    display: block;
+    margin-top: 14px;
+}
+
+form input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    background: #1f2933;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+}
+
+.terms-checkbox {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 10px 0px 10px 0px;
+    padding: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.terms-checkbox input[type="checkbox"] {
+    margin: 0;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    accent-color: #0066ff;
+}
+
+.terms-checkbox label {
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px; /* Thu nhỏ cỡ chữ một chút cho hợp với các label khác */
+    color: #aaa;
+}
+
+.btn-submit {
+    width: 100%;
+    background: #2563eb;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-text {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+}
+
+.login-text a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.social {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 16px;
+}
+
+.social button {
+    width: 48%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #374151;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+    color: #aaa;
+}

@@ -1,0 +1,396 @@
+/* auth.css - styles for login, register, profile pages */
+
+/* reuse css variables from main.css */
+:root { --primary: #1677ff; --muted: #64748b; }
+
+body.auth-page {
+    /* full-page background image with light overlay
+       if the file login-bg.jpg is missing, a gradient fallback will show */
+    background: url("https://media.architecturaldigest.com/photos/66758a12539a07cf706eefaa/16:9/w_1920,c_limit/EMBARGO-BUGATTI-World-Premiere-Presskit-Images-26.jpg") center/cover no-repeat, linear-gradient(135deg, #1677ff88 0%, #3fa5ff88 100%);
+}
+
+/* optional dark overlay to improve form contrast */
+body.auth-page::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 0;
+}
+
+.auth-page .container, .auth-page .main {
+    position: relative; /* keep above overlay */
+    z-index: 1;
+}
+
+/* center main content inside page, leave header/footer untouched */
+.auth-page .main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 120px);
+    /* adjust 120px if header+footer height changes */
+}
+
+.login-box, .form-box {
+    width: 320px;
+    max-width: 90%;
+    /* glass effect with transparency and stronger blur */
+    background: rgba(255,255,255,0.3);
+    backdrop-filter: blur(14px);
+    border-radius: 12px;
+    padding: 24px 28px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    animation: popIn .4s ease-out;
+}
+
+.login-box h2, .form-box h2 {
+    margin-bottom: 12px;
+    text-align: center;
+    color: #0f1720;
+}
+
+.login-form label, .register-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #0f1720;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e6eef8;
+    border-radius: 8px;
+    font-size: 14px;
+    /* slight glass effect inside inputs */
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(4px);
+    transition: box-shadow .2s;
+}
+
+.input-group input:focus {
+    box-shadow: 0 0 0 2px var(--primary);
+    outline: none;
+}
+
+.password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.forgot {
+    font-size: 13px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.forgot:hover {
+    text-decoration: underline;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.btn-submit {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn-submit:hover {
+    background: #155ec6;
+}
+
+.divider {
+    text-align: center;
+    margin: 18px 0;
+    position: relative;
+    
+}
+
+.divider span {
+    background-color: floralwhite;
+    padding: 0 15px;
+    color: #3e3c3c;
+    font-size: 13px;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 55%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #e6eef8;
+    z-index: -1;
+}
+
+.social {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.social button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.social button:hover {
+    background: #f1f5f9;
+}
+
+.register, .login-text {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.register a, .login-text a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.register a:hover, .login-text a:hover {
+    text-decoration: underline;
+}
+
+/* profile page simple adjustments */
+.profile-container { max-width: 400px; margin: 2rem auto; text-align: center; }
+
+/* animation keyframes */
+@keyframes popIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+}
+.profile-container h2 { margin-bottom: 1rem; }
+.profile-container p { margin: .5rem 0; }
+
+#logout-btn { margin-top: 1rem; padding: .5rem 1rem; cursor: pointer; }
+
+/* signup layout */
+
+/* Modern signup layout with glassmorphism and soft shadow */
+.signup-container {
+    display: flex;
+    min-height: calc(100vh - 120px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.18);
+    border-radius: 24px;
+    overflow: hidden;
+    margin: 32px auto;
+    max-width: 900px;
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(8px);
+}
+.signup-container .image-panel {
+    flex: 1.1;
+    background: url("https://www.architecturaldigest.com/story/bugattis-newest-ultra-hypercar-is-among-the-worlds-most-expensive-cars") center/cover no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    min-width: 260px;
+}
+.signup-container .image-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(22,119,255,0.55) 0%, rgba(0,0,0,0.55) 100%);
+    z-index: 0;
+}
+.signup-container .image-panel .content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+.signup-container .image-panel h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 1.2rem;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.18);
+}
+.signup-container .image-panel p {
+    font-size: 1.1rem;
+    color: #e0e6f7;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.12);
+}
+.signup-container .form-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.5rem;
+    min-width: 320px;
+}
+.signup-container .form-panel .form-box {
+    background: rgba(255,255,255,0.10);
+    color: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+    padding: 36px 32px 28px 32px;
+    min-width: 320px;
+    max-width: 370px;
+    width: 100%;
+    margin: 0 auto;
+    border: 1.5px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(10px);
+}
+.signup-container .form-panel .form-box h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+.signup-container .form-panel .form-box .sub-text {
+    color: #b6c6e3;
+    font-size: 1rem;
+    margin-bottom: 18px;
+}
+.signup-container .form-panel .form-box label {
+    color: #e0e6f7;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+.signup-container .form-panel .form-box input {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1.5px solid #3a4a6a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    transition: border 0.2s, box-shadow 0.2s;
+}
+.signup-container .form-panel .form-box input:focus {
+    border: 1.5px solid var(--primary);
+    box-shadow: 0 0 0 2px #1677ff33;
+    outline: none;
+}
+.signup-container .form-panel .form-box input::placeholder {
+    color: #b6c6e3;
+    opacity: 1;
+}
+.signup-container .form-panel .btn-submit {
+    background: linear-gradient(90deg, #1677ff 60%, #3fa5ff 100%);
+    color: #fff;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    margin-top: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(22,119,255,0.10);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+.signup-container .form-panel .btn-submit:hover {
+    background: linear-gradient(90deg, #155ec6 60%, #1677ff 100%);
+    box-shadow: 0 4px 16px rgba(22,119,255,0.18);
+}
+.signup-container .form-panel .login-text {
+    color: #ffffff;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+.signup-container .form-panel .login-text a {
+    color: #3fa5ff;
+    text-decoration: underline;
+    font-weight: 500;
+}
+.signup-container .form-panel .divider {
+    margin: 18px 0 10px 0;
+    text-align: center;
+    position: relative;
+}
+.signup-container .form-panel .divider span {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 0 15px;
+    color: #000000;
+    font-size: 13px;
+    position: relative;
+    z-index: 1;
+}
+.signup-container .form-panel .divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: #ffffff;
+    z-index: 0;
+}
+.signup-container .form-panel .social {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+.signup-container .form-panel .social button {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 1.2rem;
+    border: 1.5px solid #3a4a6a;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s, border 0.18s, color 0.18s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.signup-container .form-panel .social button:hover {
+    background: #1677ff;
+    color: #fff;
+    border: 1.5px solid #1677ff;
+    box-shadow: 0 4px 16px rgba(22,119,255,0.18);
+}
+
+/* Responsive for mobile */
+@media (max-width: 900px) {
+    .signup-container { flex-direction: column; max-width: 98vw; border-radius: 0; }
+    .signup-container .image-panel, .signup-container .form-panel { min-width: 0; width: 100%; }
+    .signup-container .image-panel { min-height: 180px; padding: 1.2rem 0.5rem; }
+    .signup-container .form-panel { padding: 0.5rem 0; }
+    .signup-container .form-panel .form-box { min-width: 0; max-width: 98vw; }
+}
+
+
+/* register page specific layout */
+.auth-page .container { display: flex; gap: 40px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 40px 0; }
+.auth-page .banner { flex: 1; max-width: 400px; }
+.auth-page .banner img { width: 100%; border-radius: 12px; }
+.auth-page .form-box { flex: 1; }
+
+@media (max-width: 800px) { .auth-page .container { flex-direction: column; } .auth-page .banner { display: none; } }

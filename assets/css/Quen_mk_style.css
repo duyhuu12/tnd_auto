@@ -1,0 +1,181 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    /* Đảm bảo đường dẫn ảnh chính xác so với vị trí của file CSS này */
+    background: url("Image/bugati.webp") no-repeat center center / cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+.logo-img {
+    width: 80px;
+    margin-right: 700px;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.6));
+    animation: floatLogo 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+    transition: 0.25s ease;
+}
+/* HEADER */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(15, 23, 42, 0.5);
+}
+
+.header .logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.header nav a {
+    margin: 0 15px;
+    color: #ccc;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.header nav a:hover { color: #fff; }
+
+.btn-login {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: 20px;
+}
+
+/* MAIN & FORM BOX (GLASSMORPHISM) */
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.forgot-box {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.forgot-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.sub-text {
+    text-align: center;
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.forgot-form { display: flex; flex-direction: column; }
+
+.forgot-form label {
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    outline: none;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.input-wrapper input:focus { border-color: #2563eb; }
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: #2563eb;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.btn-submit:hover { background: #1d4ed8; }
+
+/* ALERT BOXES */
+.error-msg {
+    background: rgba(255, 77, 77, 0.2);
+    border: 1px solid rgba(255, 77, 77, 0.5);
+    color: #ffb3b3;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.info-box {
+    padding: 20px;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 20px;
+}
+
+.info-box h4 {
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.info-box p {
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.btn-resend {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0;
+}
+
+.btn-resend:hover { text-decoration: underline; }
+
+/* BACK LOGIN LINK */
+.back-login {
+    text-align: center;
+    font-size: 13px;
+    color: #aaa;
+    text-decoration: none;
+}

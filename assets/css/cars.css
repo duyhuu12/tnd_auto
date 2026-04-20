@@ -1,0 +1,507 @@
+/* cars.css - CSS cho danh sách xe */
+
+
+.cars-page {
+    padding: 40px 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+}
+
+
+.page-head {
+    margin-bottom: 30px;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    padding: 24px 0 16px 0;
+}
+
+.page-head-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    gap: 32px;
+}
+
+.page-head-text {
+    flex: 1;
+    text-align: left;
+}
+
+.page-head-text h1 {
+    margin: 0 0 8px 0;
+}
+
+.page-head-text .muted {
+    margin: 0;
+}
+
+.page-head-search {
+    flex: 0 0 300px;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #e3e6ee;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.search-form input:focus {
+    outline: none;
+    border-color: #0066ff;
+}
+
+.btn-search {
+    padding: 12px 24px;
+    background: linear-gradient(90deg, #0066ff 0%, #0052cc 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-search:hover {
+    background: linear-gradient(90deg, #0052cc 0%, #0066ff 100%);
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+}
+
+.category-strip {
+    display: none;
+}
+
+.category-strip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.category-strip-head h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #16355f;
+}
+
+.category-reset {
+    color: #005bd3;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.category-reset:hover {
+    text-decoration: underline;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: 999px;
+    background: #f3f7ff;
+    border: 1px solid #d8e2f3;
+    color: #1a2f4d;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.category-pill:hover {
+    transform: translateY(-2px);
+    border-color: #8bb1f9;
+    box-shadow: 0 8px 18px rgba(0, 91, 211, 0.12);
+}
+
+.category-pill.is-active {
+    background: linear-gradient(90deg, #005bd3 0%, #0b7cff 100%);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(0, 91, 211, 0.24);
+}
+
+.category-name {
+    white-space: nowrap;
+}
+
+.category-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: rgba(22, 53, 95, 0.08);
+    font-size: 13px;
+}
+
+.category-pill.is-active .category-count {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+
+.cars-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* Bộ lọc bên trái */
+
+.filters {
+    display: block;
+    position: sticky;
+    top: 24px;
+}
+
+.cars-page .cars-layout > .category-sidebar {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    align-self: start;
+    visibility: visible;
+    opacity: 1;
+}
+
+.filter-block {
+    padding: 20px 18px;
+    background: #fff;
+    border: 1px solid #e3e6ee;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+}
+
+.filter-block:last-child {
+    margin-bottom: 0;
+}
+
+.category-list-sidebar {
+    flex-direction: column;
+    gap: 10px;
+}
+
+.category-link {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: 14px;
+}
+
+.cars-page .cars-layout > .cars-grid {
+    min-width: 0;
+}
+
+.cars-content {
+    min-width: 0;
+}
+
+
+.filter-form input,
+.filter-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #f8f9fa;
+    transition: all 0.2s;
+    color: #333;
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+    border-color: #007bff;
+    background: #fff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.filter-actions {
+    margin-top: 10px;
+}
+
+.filter-actions .btn {
+    width: 100%;
+    height: 45px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.filter-form h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a2f4d;
+    border-bottom: 2px solid #f0f2f5;
+    padding-bottom: 8px;
+}
+.filter-form button:hover {
+    background: linear-gradient(90deg, #0056b3 0%, #007bff 100%);
+}
+
+/* Danh sách xe */
+
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+
+.car-item {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #e3e6ee;
+    position: relative;
+}
+.car-item:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 16px 32px rgba(0,0,0,0.18);
+    border-color: #007bff;
+}
+
+/* Stretched Link to make parent clickable */
+.stretched-link::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    content: "";
+}
+
+.car-actions {
+    position: relative;
+    z-index: 2;
+}
+
+
+.car-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e3e6ee 0%, #f7f8fa 100%);
+}
+.car-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.car-item:hover .car-image img {
+    transform: scale(1.08);
+}
+
+
+.badge-featured {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: linear-gradient(90deg, #ff9800 0%, #ffb300 100%);
+    color: #fff;
+    padding: 6px 16px;
+    font-size: 13px;
+    border-radius: 24px;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(255,152,0,0.12);
+    letter-spacing: 0.5px;
+}
+
+/* Thông tin xe */
+
+.car-info {
+    padding: 20px 18px 18px 18px;
+}
+
+
+.car-info h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.18rem;
+    color: #222;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+
+.car-year, .car-category {
+    color: #666;
+    font-size: 1rem;
+    margin: 6px 0;
+    font-weight: 500;
+}
+
+
+.car-price {
+    font-size: 1.35rem;
+    color: #e63939;
+    font-weight: bold;
+    margin: 14px 0 8px 0;
+    letter-spacing: 0.5px;
+}
+
+
+.car-actions {
+    margin-top: 18px;
+    display: flex;
+    gap: 12px;
+}
+.car-actions a {
+    flex: 1;
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: background 0.2s, color 0.2s, border 0.2s;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.06);
+}
+.btn-primary {
+    background: linear-gradient(90deg, #007bff 0%, #0056b3 100%);
+    color: #fff;
+    border: none;
+}
+.btn-outline {
+    border: 2px solid #007bff;
+    color: #007bff;
+    background: #fff;
+}
+.btn-primary:hover {
+    background: linear-gradient(90deg, #0056b3 0%, #007bff 100%);
+    color: #fff;
+}
+.btn-outline:hover {
+    background: #007bff;
+    color: #fff;
+    border-color: #0056b3;
+}
+
+/* Load More Button */
+.cars-footer {
+    display: flex;
+    justify-content: center;
+    padding: 40px 0;
+}
+
+.cars-footer.is-hidden {
+    display: none;
+}
+
+.btn-load-more {
+    padding: 14px 48px;
+    background: linear-gradient(90deg, #0066ff 0%, #0052cc 100%);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+    letter-spacing: 0.5px;
+}
+
+.btn-load-more:hover {
+    background: linear-gradient(90deg, #0052cc 0%, #003da6 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 102, 255, 0.35);
+}
+
+.btn-load-more:active {
+    transform: translateY(0);
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 32px 20px;
+    background: #fff;
+    border: 1px dashed #c7d5ea;
+    border-radius: 16px;
+    text-align: center;
+    color: #4b607d;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .cars-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .cars-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .cars-page {
+        padding: 18px 0;
+    }
+    .cars-layout {
+        grid-template-columns: 1fr;
+    }
+    .filters {
+        position: static;
+    }
+    .cars-page .cars-layout > .category-sidebar {
+        width: 100%;
+    }
+    .filter-block {
+        padding: 18px;
+    }
+    .category-strip-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cars-grid {
+        gap: 18px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .car-image {
+        height: 140px;
+    }
+    .filters {
+        padding: 12px;
+    }
+    .car-info {
+        padding: 12px;
+    }
+    .page-head-content {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+    .page-head-search {
+        width: 100%;
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .cars-grid {
+        grid-template-columns: 1fr;
+    }
+}

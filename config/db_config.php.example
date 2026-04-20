@@ -1,0 +1,45 @@
+<?php
+// Database configuration
+define('DB_SERVER', 'localhost');
+define('DB_USER', 'your_username');
+define('DB_PASS', 'your_password');
+define('DB_NAME', 'your_database_name');
+
+// Base URL for the project
+define('BASE_URL', '/tnd_auto/');
+
+// Create connection
+$conn = new mysqli(DB_SERVER, DB_USER, DB_PASS, DB_NAME);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Kết nối cơ sở dữ liệu thất bại: " . $conn->connect_error);
+}
+else {
+    $conn->set_charset("utf8mb4");
+}
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+/**
+ * Get system setting from database
+ */
+function get_setting($key, $default = '') {
+    global $conn;
+    static $cached_settings = null;
+    
+    if ($cached_settings === null) {
+        $cached_settings = [];
+        $res = $conn->query("SELECT setting_key, setting_value FROM system_settings");
+        if ($res) {
+            while ($row = $res->fetch_assoc()) {
+                $cached_settings[$row['setting_key']] = $row['setting_value'];
+            }
+        }
+    }
+    
+    return $cached_settings[$key] ?? $default;
+}
+?>
