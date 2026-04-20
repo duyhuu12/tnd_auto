@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 require_login();
 
@@ -35,7 +35,7 @@ if ($statusStmt) {
 <html lang="vi">
   <head>
     <title>Đơn hàng của bạn - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
         .orders-page { padding: 40px 0 60px; }
         .orders-head { margin-bottom: 24px; }
@@ -57,7 +57,7 @@ if ($statusStmt) {
     </style>
   </head>
   <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container orders-page">
       <section class="orders-head">
@@ -131,6 +131,6 @@ if ($statusStmt) {
       <?php endif; ?>
     </main>
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
   </body>
 </html>

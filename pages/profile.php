@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 require_login();
 
@@ -56,7 +56,7 @@ if ($summaryStmt) {
 <html lang="vi">
   <head>
     <title>Hồ sơ tài khoản - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
       .profile-page { padding: 42px 0 60px; }
       .profile-wrap { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(280px, 360px); gap: 24px; }
@@ -82,7 +82,7 @@ if ($summaryStmt) {
     </style>
   </head>
   <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container profile-page">
       <div class="profile-wrap">
@@ -162,6 +162,6 @@ if ($summaryStmt) {
         </aside>
       </div>
     </main>
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
   </body>
 </html>

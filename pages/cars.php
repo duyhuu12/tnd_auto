@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 function executeSelect(mysqli $conn, string $sql, array $params = [], string $types = ''): mysqli_result
 {
@@ -148,11 +148,11 @@ $has_more = $initial_loaded < $total_cars;
 <html lang="vi">
 <head>
     <title>Danh sách xe - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/cars.css">
 </head>
 <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="cars-page container">
         <section class="page-head">
@@ -235,6 +235,6 @@ $has_more = $initial_loaded < $total_cars;
         </div>
     </main>
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
 </body>
 </html>

@@ -1,13 +1,13 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 ?>
 <!DOCTYPE html>
 <html lang="vi">
 <head>
     <title>Không Gian Trưng Bày - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
         .showroom-page {
             background-color: #0f172a;
@@ -131,7 +131,7 @@ require_once 'includes/helpers.php';
     </style>
 </head>
 <body class="showroom-page">
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <div class="sr-hero">
         <div class="sr-hero-bg"></div>
@@ -211,6 +211,6 @@ require_once 'includes/helpers.php';
         </div>
     </section>
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
 </body>
 </html>

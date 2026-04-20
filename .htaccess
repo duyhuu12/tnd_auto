@@ -1,0 +1,18 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /tnd_auto/
+
+# If the file exists in the current directory, use it
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Map root-level .php requests to the pages/ directory
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+\.php)$ pages/$1 [L,QSA]
+
+# Also handle cases where .php is omitted (optional, but good for clean URLs)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/tnd_auto/pages/$1.php -f
+RewriteRule ^([^/]+)$ pages/$1.php [L,QSA]

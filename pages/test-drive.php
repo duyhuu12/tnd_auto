@@ -1,8 +1,8 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
-require_once 'includes/utility_helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
+require_once '../includes/utility_helpers.php';
 
 $currentUser = current_user();
 $success_message = '';
@@ -55,7 +55,7 @@ if (isset($_GET['success'])) {
 <html lang="vi">
 <head>
     <title>Đăng ký lái thử - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
         .td-hero {
             background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://porsche-vietnam.vn/wp-content/uploads/2018/09/Panamera-G3-headbanner-1600x615.jpg') center/cover;
@@ -99,7 +99,7 @@ if (isset($_GET['success'])) {
     </style>
 </head>
 <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <div class="td-hero">
         <h1>Trải Nghiệm Đẳng Cấp</h1>
@@ -222,6 +222,6 @@ if (isset($_GET['success'])) {
     </div>
     <?php endif; ?>
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
 </body>
 </html>

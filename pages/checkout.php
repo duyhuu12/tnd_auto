@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 require_login();
 
@@ -111,7 +111,7 @@ $paymentLabels = [
 <html lang="vi">
   <head>
     <title>Thanh toán - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
       .checkout-page { padding: 40px 0 60px; }
       .checkout-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: start; }
@@ -134,7 +134,7 @@ $paymentLabels = [
     </style>
   </head>
   <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container checkout-page">
       <section class="page-head">
@@ -229,6 +229,6 @@ $paymentLabels = [
       </div>
       <?php endif; ?>
     </main>
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
   </body>
 </html>

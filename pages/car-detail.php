@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 $car_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
@@ -72,11 +72,11 @@ $related_cars = $related_stmt->get_result();
 <html lang="vi">
   <head>
     <title><?php echo htmlspecialchars(format_car_name($car['brand'], $car['model'])); ?> - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/car-detail.css">
   </head>
   <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container">
       <nav class="breadcrumb">
@@ -226,7 +226,7 @@ $related_cars = $related_stmt->get_result();
       <?php endif; ?>
     </main>
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
     <script>
       const mainImg = document.getElementById('mainCarImage');
       const currentColorName = document.getElementById('currentColorName');

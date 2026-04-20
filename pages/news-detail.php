@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 $news_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
@@ -33,7 +33,7 @@ $related_news = $conn->query("SELECT id, title, published_date, image FROM news 
 <html lang="vi">
 <head>
     <title><?php echo htmlspecialchars($news['title']); ?> - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
         .news-detail-page { padding: 40px 0 80px; }
         .news-detail-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 40px; }
@@ -57,7 +57,7 @@ $related_news = $conn->query("SELECT id, title, published_date, image FROM news 
     </style>
 </head>
 <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container news-detail-page">
         <div class="news-detail-wrap">
@@ -109,6 +109,6 @@ $related_news = $conn->query("SELECT id, title, published_date, image FROM news 
         </div>
     </main>
 
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
 </body>
 </html>

@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 require_login();
 
@@ -48,7 +48,7 @@ $paymentLabels = [
 <!doctype html>
 <html lang="vi">
     <title>Đặt hàng thành công - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
       .success-page { padding: 60px 0; }
       .success-card { max-width: 760px; margin: 0 auto; background: #fff; border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-lg); padding: 36px; }
@@ -61,7 +61,7 @@ $paymentLabels = [
     </style>
   </head>
   <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container success-page">
       <div class="success-card">
@@ -106,6 +106,6 @@ $paymentLabels = [
         </div>
       </div>
     </main>
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
   </body>
 </html>

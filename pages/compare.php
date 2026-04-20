@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 $cars = [];
 $result = $conn->query("SELECT id, brand, model, year, price, transmission, engine_size, fuel_type, seating_capacity, drive_type, dimensions, fuel_consumption FROM cars ORDER BY brand, model LIMIT 100");
@@ -13,7 +13,7 @@ while ($result && $row = $result->fetch_assoc()) {
 <html lang="vi">
   <head>
     <title>So sánh xe - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <style>
       .compare-page { padding: 40px 0 60px; }
       .compare-panel { display: grid; gap: 22px; }
@@ -30,7 +30,7 @@ while ($result && $row = $result->fetch_assoc()) {
     </style>
   </head>
   <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container compare-page">
       <section class="page-head">
@@ -198,6 +198,6 @@ while ($result && $row = $result->fetch_assoc()) {
         render();
       });
     </script>
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
   </body>
 </html>

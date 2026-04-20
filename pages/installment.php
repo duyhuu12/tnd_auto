@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/utility_helpers.php';
+require_once '../includes/utility_helpers.php';
 
 // Ensure table exists
 ensure_utility_requests_table($conn);

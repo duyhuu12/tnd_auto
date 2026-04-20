@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/utility_helpers.php';
+require_once '../includes/utility_helpers.php';
 
 $currentUser = current_user();
 $success_message = '';

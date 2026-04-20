@@ -1,7 +1,7 @@
 <?php
-require_once 'config/db_config.php';
-require_once 'auth/auth.php';
-require_once 'includes/helpers.php';
+require_once '../config/db_config.php';
+require_once '../auth/auth.php';
+require_once '../includes/helpers.php';
 
 $sql = "SELECT news.*, users.full_name as author_name FROM news
         LEFT JOIN users ON news.author_id = users.id
@@ -13,11 +13,11 @@ $result = $conn->query($sql);
 <html lang="vi">
   <head>
     <title>Tin tức - <?= htmlspecialchars(get_setting('site_name', 'TND Auto')) ?></title>
-    <?php include 'includes/head.php'; ?>
+    <?php include '../includes/head.php'; ?>
     <link rel="stylesheet" href="assets/css/news.css">
   </head>
   <body>
-    <?php include 'includes/header.php'; ?>
+    <?php include '../includes/header.php'; ?>
 
     <main class="container">
       <section class="news-page-head">
@@ -76,6 +76,6 @@ $result = $conn->query($sql);
         </div>
       <?php endif; ?>
     </main>
-    <?php include 'includes/footer.php'; ?>
+    <?php include '../includes/footer.php'; ?>
   </body>
 </html>

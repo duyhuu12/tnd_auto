@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/utility_helpers.php';
+require_once '../includes/utility_helpers.php';
 
 $currentUser = current_user();
 $car_id = isset($_GET['car_id']) ? intval($_GET['car_id']) : null;
